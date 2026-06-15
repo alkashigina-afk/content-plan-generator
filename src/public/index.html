@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Plan Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">Content Plan <span class="logo-tag">Generator</span></span>
+      </div>
+      <span class="nav-badge">AI-powered · Claude API</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">Контент-план за 30 секунд</h1>
+      <p class="hero-sub">Укажи нишу, аудиторию и цель — получи готовый план с рубриками, темами и форматами постов.</p>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-inner">
+
+      <!-- FORM -->
+      <aside class="form-panel">
+        <div class="panel-header">
+          <span class="panel-label">Параметры</span>
+          <span class="step-hint">5 полей → готовый план</span>
+        </div>
+
+        <form id="gen-form">
+          <div class="field">
+            <label for="niche">Ниша</label>
+            <input id="niche" name="niche" type="text" placeholder="онлайн-образование для детей" required />
+          </div>
+
+          <div class="field">
+            <label for="audience">Аудитория</label>
+            <input id="audience" name="audience" type="text" placeholder="родители детей 8–14 лет" required />
+          </div>
+
+          <div class="field">
+            <label for="product">Продукт</label>
+            <input id="product" name="product" type="text" placeholder="онлайн-курс по математике" required />
+          </div>
+
+          <div class="field">
+            <label for="goal">Цель продвижения</label>
+            <input id="goal" name="goal" type="text" placeholder="привлечь на пробный урок" required />
+          </div>
+
+          <div class="field">
+            <label>Период</label>
+            <div class="period-toggle">
+              <button type="button" class="period-btn active" data-value="неделя">Неделя</button>
+              <button type="button" class="period-btn" data-value="месяц">Месяц</button>
+            </div>
+            <input type="hidden" id="period" name="period" value="неделя" />
+          </div>
+
+          <button type="submit" class="btn-generate" id="btn-generate">
+            <span class="btn-text">Сгенерировать план</span>
+            <span class="btn-loader" hidden>
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </span>
+          </button>
+        </form>
+
+        <div class="form-footer">
+          <span>Powered by Claude API</span>
+        </div>
+      </aside>
+
+      <!-- RESULT -->
+      <section class="result-panel" id="result-panel">
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">✦</div>
+          <p class="empty-title">Здесь появится ваш контент-план</p>
+          <p class="empty-sub">Заполните параметры слева и нажмите «Сгенерировать план»</p>
+        </div>
+
+        <!-- RESULT CONTENT -->
+        <div class="result-content" id="result-content" hidden>
+          <div class="result-header">
+            <div class="result-meta" id="result-meta"></div>
+            <div class="result-actions">
+              <button class="action-btn" id="btn-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                Копировать
+              </button>
+              <button class="action-btn" id="btn-download">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Скачать .md
+              </button>
+            </div>
+          </div>
+          <div class="result-body" id="result-body"></div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Content Plan Generator</span>
+      <span class="footer-sep">·</span>
+      <span>MVP для портфолио</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

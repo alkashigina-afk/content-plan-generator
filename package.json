@@ -1,0 +1,25 @@
+{
+  "name": "content-plan-generator",
+  "version": "1.0.0",
+  "description": "AI-powered content plan generator for social media. Built with Claude API.",
+  "main": "src/server/index.js",
+  "author": "Alena Kasigina <alkashigina@gmail.com>",
+  "homepage": "https://github.com/alkashigina-afk/content-plan-generator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alkashigina-afk/content-plan-generator"
+  },
+  "keywords": ["ai", "claude", "content-plan", "smm", "node", "sse", "streaming"],
+  "scripts": {
+    "start": "node src/server/index.js",
+    "dev": "nodemon src/server/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}
