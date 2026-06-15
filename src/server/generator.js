@@ -1,7 +1,10 @@
 const Anthropic = require('@anthropic-ai/sdk');
 const { buildPrompt } = require('./prompt');
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+const client = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY,
+  ...(process.env.ANTHROPIC_BASE_URL && { baseURL: process.env.ANTHROPIC_BASE_URL }),
+});
 
 async function generatePlan(params, onChunk) {
   const prompt = buildPrompt(params);
